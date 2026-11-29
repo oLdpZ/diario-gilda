@@ -797,3 +797,43 @@ class TestCavalcatura(unittest.TestCase):
               {"t": 20, "k": "loot", "z": "Barrens", "item": "Gray Kodo", "q": 2},
               {"t": 30, "k": "loot", "z": "Barrens", "item": "Wolf Fang Necklace", "q": 3}]
         self.assertEqual(per_tipo(momenti.candidati([sessione("Ugo", ev)], {}), "cavalcatura"), [])
+
+
+class TestImpresa(unittest.TestCase):
+    """Tutte le ali di Scarlet Monastery in una giornata: un solo momento grande."""
+
+    def boss(self, t, nome, s="Chapel"):
+        return {"t": t, "from": t - 30, "to": t, "k": "encounter", "ok": True, "id": t, "name": nome,
+                "size": 5, "z": "Scarlet Monastery", "inst": "Scarlet Monastery", "s": s}
+
+    def eventi(self, ali=("Bloodmage Thalnos", "Arcanist Doan", "Herod", "High Inquisitor Whitemane")):
+        ev = [{"t": 900, "k": "group", "z": "Scarlet Monastery", "inst": "Scarlet Monastery",
+               "members": ["Lestat-Delacroix", "Elu-Shadehoof"]},
+              self.boss(1000, "Interrogator Vishas")]
+        ev += [self.boss(2000 + 1000 * i, n) for i, n in enumerate(ali)]
+        return ev
+
+    def test_quattro_ali(self):
+        cand = momenti.candidati([sessione("Sciatalgia", self.eventi())], {})
+        self.assertEqual(cand[0]["tipo"], "impresa")
+        (c,) = per_tipo(cand, "impresa")
+        self.assertEqual(c["punti"], momenti.IMPRESA_PUNTI)
+        f = c["fatti"]
+        self.assertEqual(f["ali"], ["Graveyard", "Library", "Armory", "Cathedral"])
+        self.assertEqual(f["boss"][0], "Interrogator Vishas")
+        self.assertEqual((f["gruppo"], f["compagni"], f["durata"]), (5, ["Lestat", "Elu"], "1 ora e 7 minuti"))
+        self.assertEqual(per_tipo(cand, "boss_ucciso"), [])  # i boss stanno dentro l'impresa
+        md = momenti.riassunto_md("2026-11-29", cand, [], {"Sciatalgia": "maschio"})
+        self.assertIn("**IMPRESA** (il momento piu' grande", md)
+        self.assertIn("compagni: Lestat, Elu", md)
+
+    def test_tre_ali_non_bastano(self):
+        cand = momenti.candidati([sessione("Ugo", self.eventi(ali=("Bloodmage Thalnos", "Arcanist Doan",
+                                                                   "Herod")))], {})
+        self.assertEqual(per_tipo(cand, "impresa"), [])
+        self.assertEqual(len(per_tipo(cand, "boss_ucciso")), 4)
+
+    def test_wipe_non_chiude_un_ala(self):
+        ev = self.eventi()
+        ev[-1] = dict(ev[-1], ok=False)
+        self.assertEqual(per_tipo(momenti.candidati([sessione("Ugo", ev)], {}), "impresa"), [])
