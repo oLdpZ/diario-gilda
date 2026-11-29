@@ -31,6 +31,7 @@ NOMI_TIPO = {
     "salvataggio": "Salvataggio", "morte": "Morte", "duello": "Duello", "livello": "Livello",
     "prima_visita": "Prima visita", "spesa": "Spesa", "missione_abbandonata": "Missione abbandonata",
     "missione": "Missione", "livelli": "Livelli", "cavalcatura": "Cavalcatura",
+    "impresa": "IMPRESA",
 }
 CAVALCATURA_PUNTI = 80   # una nuova cavalcatura: sempre tra i momenti in cima
 CAVALCATURA_PRIMA_S = 1800  # missioni e spese per cavalcare: fino a 30 minuti prima dell'oggetto...
@@ -43,8 +44,16 @@ MONTURA = re.compile(r"""(?ix)
   | ^(redini|corno|fischietto|briglie)\b
   | \b(cavallo|destriero|stallone|giumenta)\b
 """)
+IMPRESA_PUNTI = 100      # tutte le ali di un complesso in una giornata: il momento piu' grande
+# Complessi con piu' ali: per ogni ala, il boss finale che la chiude (nomi del client inglese).
+COMPLESSI = {
+    "Scarlet Monastery": {"Graveyard": "Bloodmage Thalnos", "Library": "Arcanist Doan",
+                          "Armory": "Herod", "Cathedral": "High Inquisitor Whitemane"},
+    "Dire Maul": {"East": "Alzzin the Wildshaper", "West": "Prince Tortheldrin", "North": "King Gordok"},
+}
 CAVALCARE = re.compile(r"(?i)\b(ride|riding|mount|mounts|steed|cavalca\w*)\b")
-SPIEGA_TIPO = {"fuga": "sopravvissuto a ≥4 nemici con poca vita"}
+SPIEGA_TIPO = {"fuga": "sopravvissuto a ≥4 nemici con poca vita",
+               "impresa": "il momento piu' grande della giornata: raccontalo con entusiasmo travolgente"}
 QUALITA = {2: "non comune", 3: "raro", 4: "epico", 5: "leggendario"}
 INSIEME = {"gruppo": "nello stesso gruppo",
            "stessa_zona": "solo stessa zona e stessa ora (nessun dato di gruppo: forse non erano insieme)",
@@ -566,6 +575,53 @@ def _da_cavalcature(g: str, p: dict) -> list[dict]:
     return out
 
 
+def _da_imprese(g: str, p: dict) -> list[dict]:
+    """Tutte le ali di un complesso (Scarlet Monastery, Dire Maul) chiuse nella stessa giornata. I boss di
+    quel complesso abbattuti oggi finiscono dentro l'impresa e non tornano come momenti a parte."""
+    out = []
+    uccisi = [inc for inc in _incontri(p) if inc["ok"]]
+    for inst, ali in COMPLESSI.items():
+        qui = [inc for inc in uccisi if _str(inc["e"].get("inst")) == inst]
+        finali = {nome.lower(): ala for ala, nome in ali.items()}
+        chiuse: dict[str, int] = {}
+        for inc in qui:
+            ala = finali.get(inc["nome"].lower())
+            if ala and ala not in chiuse:
+                chiuse[ala] = _int(inc["e"]["t"])
+        if len(chiuse) < len(ali):
+            continue
+        boss = []
+        for inc in qui:
+            if inc["nome"] not in boss:
+                boss.append(inc["nome"])
+        da = min(_finestra(inc["e"])[0] for inc in qui)
+        a = max(_int(inc["e"]["t"]) for inc in qui)
+        ultimo = max(qui, key=lambda inc: _int(inc["e"]["t"]))["e"]
+        minuti = max(1, (a - da) // 60)
+        ore = minuti // 60
+        durata = f"{minuti} minuti" if not ore else (f"{ore} ora" if ore == 1 else f"{ore} ore") + (
+            f" e {minuti % 60} minuti" if minuti % 60 else "")
+        # compagni e gruppo prima dei boss: la riga dei Fatti si taglia a 300 caratteri
+        fatti: dict = {"complesso": inst, "ali": [k for k, _ in sorted(chiuse.items(), key=lambda x: x[1])],
+                       "durata": durata}
+        size = _int(ultimo.get("size"))
+        if size:
+            fatti["gruppo"] = size
+        compagni = []
+        for e in _di_tipo(p, "group"):
+            if _int(e.get("t")) <= a:
+                compagni = [n.split("-", 1)[0] for n in (_str(x) for x in _lista(e.get("members"))) if n]
+        if compagni:
+            fatti["compagni"] = compagni
+        fatti["boss"] = boss
+        perche = (f"TUTTE e {len(ali)} le ali di {inst} ({', '.join(fatti['ali'])}) completate in una sola "
+                  f"giornata, {len(boss)} boss abbattuti in {fatti['durata']}")
+        c = _cand("impresa", IMPRESA_PUNTI, a, inst, g, fatti, perche, inst, (da, a))
+        c["_assorbe"] = {("boss_ucciso", _int(inc["e"]["t"])) for inc in qui}
+        out.append(c)
+    return out
+
+
 def _conta_uccisioni(episodi: list[dict], tieni) -> list[dict]:
     """Uccisioni sommate per nome (solo i nomi per cui `tieni(nome)`), le 3 piu' numerose."""
     conta: dict[str, int] = {}
@@ -844,7 +900,8 @@ def candidati(sessioni: list[dict], contatori: dict) -> list[dict]:
     for g, p in cron.items():
         for fonte in (lambda: _da_boss(g, p, cont), lambda: _da_combattimenti(g, p),
                       lambda: _da_morti(g, p), lambda: _da_eventi_semplici(g, p),
-                      lambda: _da_missioni(g, p), lambda: _da_cavalcature(g, p)):
+                      lambda: _da_missioni(g, p), lambda: _da_cavalcature(g, p),
+                      lambda: _da_imprese(g, p)):
             try:
                 grezzi.extend(fonte())
             except SALTA:
