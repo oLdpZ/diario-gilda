@@ -748,3 +748,52 @@ class TestMissioniUniche(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCavalcatura(unittest.TestCase):
+    """Una nuova cavalcatura e' sempre un momento in evidenza, per ogni giocatore."""
+
+    def eventi(self):
+        z = {"z": "Tirisfal Glades", "s": "Brill"}
+        return [{"t": 100, "k": "level", "level": 40, **z},
+                {"t": 1000, "k": "spend", "amount": 900_000, "where": "trainer", **z},
+                {"t": 1010, "k": "quest", "action": "done", "title": "Learning to Ride",
+                 "obj": "Learn the Apprentice Riding skill from Velma Warnam.", **z},
+                {"t": 1100, "k": "quest", "action": "done", "title": "A Steed in Death as They Were in Life",
+                 "obj": "Inspect the undead riding horses to choose your first mount.",
+                 "desc": "Greetings, rogue.", "fine": "Excellent, rogue.", **z},
+                {"t": 1100, "k": "loot", "item": "Black Skeletal Horse", "q": 3, "n": 1, **z},
+                {"t": 1200, "k": "quest", "action": "done", "title": "Il Ragno", "desc": "Ragni.", **z}]
+
+    def test_cavalcatura_in_cima_con_missioni_e_spesa(self):
+        cand = momenti.candidati([sessione("Sciatalgia", self.eventi())], {})
+        self.assertEqual(cand[0]["tipo"], "cavalcatura")
+        (c,) = per_tipo(cand, "cavalcatura")
+        self.assertEqual(c["punti"], momenti.CAVALCATURA_PUNTI)
+        self.assertEqual(c["fatti"]["cavalcatura"], "Black Skeletal Horse")
+        self.assertEqual(c["fatti"]["missioni"], ["Learning to Ride", "A Steed in Death as They Were in Life"])
+        self.assertEqual((c["fatti"]["oro"], c["fatti"]["livello"]), (90, 40))
+        self.assertEqual(c["fatti"]["trama"], "Greetings, rogue.")
+        self.assertIn("imparare a cavalcare", c["perche"])
+        # le missioni per cavalcare non tornano da sole; le altre si'
+        self.assertEqual([m["fatti"]["missione"] for m in per_tipo(cand, "missione")], ["Il Ragno"])
+        md = momenti.riassunto_md("2026-11-29", cand, [], {"Sciatalgia": "maschio"})
+        self.assertIn("**Cavalcatura** (80 punti)", md)
+
+    def test_epica_non_diventa_anche_bottino(self):
+        ev = [{"t": 10, "k": "loot", "z": "Orgrimmar", "item": "Horn of the Swift Brown Wolf", "q": 4}]
+        cand = momenti.candidati([sessione("Mara", ev)], {})
+        self.assertEqual([c["tipo"] for c in cand], ["cavalcatura"])
+        self.assertNotIn("oro", cand[0]["fatti"])
+
+    def test_due_giocatori_ognuno_la_sua(self):
+        a = [{"t": 10, "k": "loot", "z": "Orgrimmar", "item": "Horn of the Brown Wolf", "q": 3}]
+        b = [{"t": 99999, "k": "loot", "z": "Ironforge", "item": "Reins of the Gray Ram", "q": 3}]
+        cand = momenti.candidati([sessione("Ugo", a), sessione("Lia", b, start=5)], {})
+        self.assertEqual(sorted(c["chi"][0] for c in per_tipo(cand, "cavalcatura")), ["Lia", "Ugo"])
+
+    def test_non_cavalcature(self):
+        ev = [{"t": 10, "k": "loot", "z": "Barrens", "item": "Kodo Meat", "q": 3},
+              {"t": 20, "k": "loot", "z": "Barrens", "item": "Gray Kodo", "q": 2},
+              {"t": 30, "k": "loot", "z": "Barrens", "item": "Wolf Fang Necklace", "q": 3}]
+        self.assertEqual(per_tipo(momenti.candidati([sessione("Ugo", ev)], {}), "cavalcatura"), [])

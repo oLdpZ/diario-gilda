@@ -30,8 +30,20 @@ NOMI_TIPO = {
     "drop": "Bottino", "boss_ucciso": "Boss ucciso", "wipe_ripetuti": "Wipe ripetuti", "fuga": "Fuga",
     "salvataggio": "Salvataggio", "morte": "Morte", "duello": "Duello", "livello": "Livello",
     "prima_visita": "Prima visita", "spesa": "Spesa", "missione_abbandonata": "Missione abbandonata",
-    "missione": "Missione", "livelli": "Livelli",
+    "missione": "Missione", "livelli": "Livelli", "cavalcatura": "Cavalcatura",
 }
+CAVALCATURA_PUNTI = 80   # una nuova cavalcatura: sempre tra i momenti in cima
+CAVALCATURA_PRIMA_S = 1800  # missioni e spese per cavalcare: fino a 30 minuti prima dell'oggetto...
+CAVALCATURA_DOPO_S = 300    # ...e fino a 5 minuti dopo
+# Nomi degli oggetti cavalcatura (client inglese e italiano): solo bottino blu o meglio.
+MONTURA = re.compile(r"""(?ix)
+    ^(reins|horn|whistle|bridle)\s+of\b
+  | \b(horse|warhorse|steed|charger|stallion|mare|pinto|palomino|kodo|raptor|ram|mechanostrider
+       |battlestrider|frostsaber|nightsaber|warsaber|tiger|wolf|frostwolf|turtle)$
+  | ^(redini|corno|fischietto|briglie)\b
+  | \b(cavallo|destriero|stallone|giumenta)\b
+""")
+CAVALCARE = re.compile(r"(?i)\b(ride|riding|mount|mounts|steed|cavalca\w*)\b")
 SPIEGA_TIPO = {"fuga": "sopravvissuto a ≥4 nemici con poca vita"}
 QUALITA = {2: "non comune", 3: "raro", 4: "epico", 5: "leggendario"}
 INSIEME = {"gruppo": "nello stesso gruppo",
@@ -502,6 +514,58 @@ def _da_eventi_semplici(g: str, p: dict) -> list[dict]:
     return out
 
 
+def _da_cavalcature(g: str, p: dict) -> list[dict]:
+    """Una nuova cavalcatura: l'oggetto (blu o meglio, dal nome), con le missioni e le spese per cavalcare
+    vicine. Quelle missioni, la spesa e il bottino non diventano altri momenti: `_assorbe` li elenca."""
+    out = []
+    usati: set = set()
+    for e in _di_tipo(p, "loot"):
+        q, t, item = _int(e.get("q")), _int(e["t"]), _str(e.get("item"))
+        if q is None or q < 3 or not item or MONTURA.search(item.strip()) is None:
+            continue
+        fatti: dict = {"cavalcatura": item, "qualita": QUALITA.get(q, str(q))}
+        assorbe = {("drop", t)}
+        missioni = []
+        oro = 0
+        da_spesa = None
+        for x in p["eventi"]:
+            tx = _int(x.get("t"))
+            if tx is None or not (t - CAVALCATURA_PRIMA_S <= tx <= t + CAVALCATURA_DOPO_S) or id(x) in usati:
+                continue
+            if x.get("k") == "quest" and x.get("action") == "done":
+                testo = " ".join(s for s in (_str(x.get("title")), _str(x.get("obj"))) if s)
+                if CAVALCARE.search(testo):
+                    usati.add(id(x))
+                    assorbe.add(("missione", tx))
+                    if _str(x.get("title")):
+                        missioni.append(x["title"])
+                    for chiave, campo in (("trama", "desc"), ("consegna", "fine")):
+                        if _str(x.get(campo)):  # l'ultima missione con un testo: quella della scelta
+                            fatti[chiave] = x[campo]
+            elif x.get("k") == "spend" and tx <= t and _str(x.get("where")) in ("trainer", "merchant"):
+                amount = _int(x.get("amount"))
+                if amount and amount > 0:
+                    usati.add(id(x))
+                    assorbe.add(("spesa", tx))
+                    oro += amount
+                    da_spesa = da_spesa or _str(x.get("where"))
+        if missioni:
+            fatti["missioni"] = missioni
+        if oro >= 10000:
+            fatti["oro"] = oro // 10000
+        liv = _livello_a(p, t)
+        if liv is not None:
+            fatti["livello"] = liv
+        perche = f"Nuova cavalcatura: {item} ({fatti['qualita']})"
+        if "oro" in fatti:
+            perche += (f", dopo {fatti['oro']} oro spesi per imparare a cavalcare" if da_spesa == "trainer"
+                       else f", pagata {fatti['oro']} oro")
+        c = _cand("cavalcatura", CAVALCATURA_PUNTI, t, _dove(e), g, fatti, perche, _zona(e))
+        c["_assorbe"] = assorbe
+        out.append(c)
+    return out
+
+
 def _conta_uccisioni(episodi: list[dict], tieni) -> list[dict]:
     """Uccisioni sommate per nome (solo i nomi per cui `tieni(nome)`), le 3 piu' numerose."""
     conta: dict[str, int] = {}
@@ -780,11 +844,14 @@ def candidati(sessioni: list[dict], contatori: dict) -> list[dict]:
     for g, p in cron.items():
         for fonte in (lambda: _da_boss(g, p, cont), lambda: _da_combattimenti(g, p),
                       lambda: _da_morti(g, p), lambda: _da_eventi_semplici(g, p),
-                      lambda: _da_missioni(g, p)):
+                      lambda: _da_missioni(g, p), lambda: _da_cavalcature(g, p)):
             try:
                 grezzi.extend(fonte())
             except SALTA:
                 continue  # fonte malformata: si salta
+    # missioni, spese e bottino gia' raccontati dentro una cavalcatura non tornano come momenti a parte
+    assorbiti = {(c["_g"], tipo, t) for c in grezzi for tipo, t in c.pop("_assorbe", ())}
+    grezzi = [c for c in grezzi if (c["_g"], c["tipo"], c["quando"]) not in assorbiti]
     try:
         grezzi.extend(_duelli(cron))
     except SALTA:
