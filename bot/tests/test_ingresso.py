@@ -247,6 +247,24 @@ class TestRaccogli(unittest.TestCase):
         self.assertNotIn("manuale", s)
         self.assertEqual(r.messaggi["Realm-Gino-1793000000"], g["id"])  # si rileggono entrambe
 
+    def test_copia_con_scontri_vince_a_parita(self):
+        self.invia(GINO, (DATI / GINO).read_bytes())  # prima copia: senza scontri
+        doc = doc_di(GINO)
+        doc["scontri"] = [{"boss": "Edwin VanCleef", "from": 1, "to": 2, "ok": True, "colpi": []}, "rumore"]
+        self.invia("b.json.gz", gz(doc))  # stessa sessione inviata di nuovo, con gli scontri
+        r = ingresso.raccogli(self.d, "201", Stato())
+        (s,) = [x for x in r.sessioni if x["sessione"]["id"] == "Realm-Gino-1793000000"]
+        self.assertEqual([x["boss"] for x in s["scontri"]], ["Edwin VanCleef"])
+
+    def test_scontri_dalla_copia_con_episodi(self):
+        doc = doc_di(GINO)
+        doc["scontri"] = [{"boss": "Edwin VanCleef", "from": 1, "to": 2, "ok": True}]
+        self.invia("a.json.gz", gz(doc))
+        self.invia(LUA, (DATI / LUA).read_bytes())  # vince (piu' eventi), senza episodi ne' scontri
+        r = ingresso.raccogli(self.d, "201", Stato())
+        (s,) = [x for x in r.sessioni if x["sessione"]["id"] == "Realm-Gino-1793000000"]
+        self.assertEqual(s["scontri"][0]["boss"], "Edwin VanCleef")
+
     def test_nome_del_giocatore_dalla_copia_del_programma(self):
         for comb in (True, False):
             self.f.messaggi.clear()

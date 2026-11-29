@@ -138,6 +138,10 @@ func normRealm(r string) string { return strings.ToLower(realmPunct.Replace(r)) 
 func Relevant(s addondata.Session) func(combatlog.Event) bool {
 	isName := PlayerMatcher(s)
 	guid := ""
+	var boss []finestra // durante gli incontri con i boss serve tutto il gruppo (BuildScontri)
+	for _, e := range incontri(s) {
+		boss = append(boss, finestraDi(e))
+	}
 	return func(e combatlog.Event) bool {
 		if e.Sub == "UNIT_DIED" {
 			return true
@@ -150,6 +154,12 @@ func Relevant(s addondata.Session) func(combatlog.Event) bool {
 				return true
 			}
 			if guid != "" && p[1] == guid {
+				return true
+			}
+		}
+		t := e.Time.Unix()
+		for _, w := range boss {
+			if w.lo <= t && t <= w.hi {
 				return true
 			}
 		}

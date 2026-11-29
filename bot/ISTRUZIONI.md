@@ -112,6 +112,23 @@ Regole del racconto:
   abbattuti, la durata e i **compagni** di gruppo (nominali tutti, come nei dati). Anche qui: solo fatti
   dei dati, l'entusiasmo sta nel tono, non in eventi inventati. Non dire che il giocatore era solo se nei
   Fatti c'è un gruppo o ci sono compagni.
+- **Lo scontro finale, come un master di gioco di ruolo.** Se l'IMPRESA ha la riga **Scontro finale**
+  (o un boss ha la riga **Scontro**), racconta quella battaglia **colpo per colpo**, come il master di una
+  sessione di gioco di ruolo che descrive ai giocatori il combattimento decisivo: il presente drammatico è
+  permesso solo qui («E ora, Sciatalgia scivola nell'ombra…»), ritmo serrato, tensione che sale, ogni
+  colpo un evento. Deve essere **incredibilmente epico**. Usa i dati della riga:
+  - **colpi di grazia**: chi ha finito ogni nemico, con che cosa e quanto: sono il culmine, raccontali per
+    ultimi e in grande;
+  - **colpi più forti** e **CRITICO**: i colpi da ricordare, con il numero esatto («un Ambush da 514, un
+    critico che squarciò l'aria»);
+  - **critici messi a segno**: chi ha colpito più spesso nel segno;
+  - **colpo nemico più forte** e **abilità dei nemici**: le minacce (una resurrezione, uno scudo divino,
+    il sonno profondo): sono le svolte della battaglia, usale per far salire la tensione, ma non
+    inventare l'ordine in cui sono avvenute se non lo dicono i dati;
+  - **alleati caduti**: chi è caduto nella mischia. I nomi con «(famiglio)» sono famigli (bestie, demoni
+    evocati), non gildani: chiamali come tali («il famiglio Abanar»).
+  Numeri, colpi e nomi solo dalla riga: niente colpi, ferite o battute inventate. Questo pezzo può allungare
+  la pagina fino a **800 caratteri** oltre i limiti di lunghezza scritti sotto.
 - **Cavalcatura: sempre in evidenza.** Ogni momento **Cavalcatura** (un giocatore ha ottenuto una nuova
   cavalcatura) va raccontato **per esteso**, sempre, ed è uno dei momenti principali della pagina: è un
   traguardo che la gilda festeggia. Nomina la cavalcatura esattamente come nei dati, dove l'ha avuta, e,

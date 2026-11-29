@@ -323,7 +323,7 @@ func build1(env Env, s addondata.Session, interrupted bool) (string, []byte, err
 		env.logf("registro combattimenti (sessione %s): %v", s.ID, err)
 	}
 	eps := episodes.Build(s, evs, env.loc())
-	return payload.Build(env.Cfg.Player, build.Version, s, eps, interrupted)
+	return payload.BuildConScontri(env.Cfg.Player, build.Version, s, eps, episodes.BuildScontri(s, evs), interrupted)
 }
 
 // final dice se la sessione e' definitiva e se e' interrotta (crash). Con WoW

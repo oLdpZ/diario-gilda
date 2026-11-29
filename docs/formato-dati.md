@@ -80,6 +80,7 @@ documento ha questi campi:
 | `troncata` | intero, può mancare | quanti eventi più vecchi sono stati tolti per stare sotto gli 8 MB (assente = nessuno) |
 | `sessione` | oggetto | la sessione come in `DiarioGildaDB.sessions` (`id`, `char`, `realm`, `guild` se nota, `class`, `race`, `level`, `build`, `addon`, `start`, `stop` se presente, `dropped`, `events`); ogni evento è appiattito: `{"t":…, "k":…, <campi propri>}` |
 | `combattimenti` | array | un episodio per ogni evento `combat` o `death` della sessione, nello stesso ordine (vedi sotto); `[]` se non ce ne sono |
+| `scontri` | array | dalla 0.2.7: un riassunto per ogni evento `encounter` (boss) visto da **tutto il gruppo**: `boss`, `from`, `to`, `ok`, `colpi` (il colpo più forte di ogni alleato: `who`, `spell`, `target`, `amount`, `crit`), `critici` (`name`, `n`), `colpoNemico`, `colpiDiGrazia` (`vittima`, `who`, `spell`, `amount`, `crit`), `caduti`, `abilita` (`name` = "Nemico: Incantesimo", `n`). I famigli hanno «(famiglio)» dopo il nome. Assente se non ci sono boss o se il pacchetto è troppo grande |
 
 Campi di un episodio (dal registro combattimenti; senza registro restano a zero o vuoti):
 

@@ -143,7 +143,7 @@ def _cronologia(sessioni) -> dict[str, dict]:
             if not g:
                 continue
             p = out.setdefault(g, {"eventi": [], "episodi": [], "char": set(), "char_l": set(), "gruppi": [],
-                                   "livello_iniziale": None})
+                                   "livello_iniziale": None, "scontri": []})
             if p["livello_iniziale"] is None:
                 liv = _int(se.get("level"))
                 p["livello_iniziale"] = liv if liv is not None and liv > 0 else None
@@ -162,6 +162,9 @@ def _cronologia(sessioni) -> dict[str, dict]:
             for ep in _lista(s.get("combattimenti")):
                 if isinstance(ep, dict) and _int(ep.get("to")) is not None:
                     p["episodi"].append((ep, char))
+            for sc in _lista(s.get("scontri")):
+                if isinstance(sc, dict) and _int(sc.get("to")) is not None and _str(sc.get("boss")):
+                    p["scontri"].append(sc)
         except SALTA:
             continue
     for p in out.values():
@@ -263,6 +266,54 @@ def _morto_dopo(p: dict, t: int) -> bool:
     return False
 
 
+def _colpo(c, chi="who") -> str | None:
+    """{who, spell, target, amount, crit} -> "Sciatalgia, Ambush da 514 CRITICO su Mograine"."""
+    c = _dict(c)
+    who, spell, n = _str(c.get(chi)), _str(c.get("spell")), _int(c.get("amount"))
+    if not who or n is None:
+        return None
+    s = f"{who} con {spell or 'un colpo'}: {n}" + (" CRITICO" if c.get("crit") is True else "")
+    target = _str(c.get("target")) or _str(c.get("vittima"))
+    return s + (f" su {target}" if target and chi == "who" and c.get("vittima") is None else "")
+
+
+def _scontro_di(p: dict, e: dict) -> dict | None:
+    """Lo scontro del pacchetto (tutto il gruppo) per l'incontro `e`: stesso boss e stessa fine."""
+    nome, a = _str(e.get("name")), _finestra(e)[1]
+    for sc in p.get("scontri", []):
+        if _str(sc.get("boss")) == nome and abs((_int(sc.get("to")) or 0) - a) <= 5:
+            out: dict = {}
+            colpi = [x for x in (_colpo(c) for c in _lista(sc.get("colpi"))[:6]) if x]
+            if colpi:
+                out["colpi_piu_forti"] = colpi
+            grazia = []
+            for g in _lista(sc.get("colpiDiGrazia"))[:4]:
+                g = _dict(g)
+                x = _colpo(g)
+                if x and _str(g.get("vittima")):
+                    grazia.append(f"{g['vittima']} finito da {x}")
+            if grazia:
+                out["colpi_di_grazia"] = grazia
+            crit = [f"{_str(_dict(c).get('name'))} {_int(_dict(c).get('n'))}" for c in _lista(sc.get("critici"))[:6]
+                    if _str(_dict(c).get("name")) and _int(_dict(c).get("n"))]
+            if crit:
+                out["critici"] = crit
+            nem = _colpo(sc.get("colpoNemico"))
+            if nem:
+                out["colpo_nemico_piu_forte"] = nem
+            abil = [_str(_dict(x).get("name")) for x in _lista(sc.get("abilita"))[:12]]
+            if any(abil):
+                out["abilita_nemiche"] = [x for x in abil if x]
+            caduti = [x for x in (_str(c) for c in _lista(sc.get("caduti"))) if x]
+            if caduti:
+                out["alleati_caduti"] = caduti
+            da = _int(sc.get("from"))
+            if da is not None and _int(sc.get("to")) is not None:
+                out["durata_secondi"] = _int(sc["to"]) - da
+            return out or None
+    return None
+
+
 def _cand(tipo, punti, t, dove, g, fatti, perche, zona=None, fin=None) -> dict:
     return {"tipo": tipo, "punti": punti, "quando": t, "dove": dove, "chi": [g],
             "fatti": fatti, "perche": perche, "_g": g, "_zona": zona, "_fin": fin or (t, t)}
@@ -308,6 +359,9 @@ def _da_boss(g: str, p: dict, cont: dict) -> list[dict]:
         size = _int(e.get("size"))
         if size:
             fatti["gruppo"] = size
+        sc = _scontro_di(p, e)
+        if sc:
+            fatti["scontro"] = sc
         out.append(_cand("boss_ucciso", 50 + 10 * n_wipe, _int(e["t"]), _dove(e), g, fatti, perche,
                          _zona(e), _finestra(e)))
     for key, ws in wipe.items():
@@ -614,6 +668,9 @@ def _da_imprese(g: str, p: dict) -> list[dict]:
         if compagni:
             fatti["compagni"] = compagni
         fatti["boss"] = boss
+        sc = _scontro_di(p, ultimo)
+        if sc:
+            fatti["scontro_finale"] = dict(sc, boss=_str(ultimo.get("name")))
         perche = (f"TUTTE e {len(ali)} le ali di {inst} ({', '.join(fatti['ali'])}) completate in una sola "
                   f"giornata, {len(boss)} boss abbattuti in {fatti['durata']}")
         c = _cand("impresa", IMPRESA_PUNTI, a, inst, g, fatti, perche, inst, (da, a))
@@ -1019,7 +1076,7 @@ def _riga_fatti(fatti: dict) -> str:
         parti.append(f"in ritardo: {_valore(fatti['in_ritardo'])}")
     for k, v in fatti.items():
         if k in ("boss_id", "altri", "insieme", "insieme_gruppi", "per_giocatore", "in_ritardo", "trama", "obiettivi", "consegna",
-                 "nemici_presunti"):
+                 "nemici_presunti", "scontro", "scontro_finale"):
             continue
         if k == "nemici" and isinstance(v, list):
             presunti = fatti.get("nemici_presunti") is True
@@ -1029,6 +1086,22 @@ def _riga_fatti(fatti: dict) -> str:
         parti.append(f"{pulito(str(k).replace('_', ' '), 40)}: {_valore(v)}")
     s = "; ".join(parti)
     return s if len(s) <= 300 else s[:297] + "..."
+
+
+ETICHETTE_SCONTRO = (("boss", "contro"), ("durata_secondi", "durata in secondi"),
+                     ("colpi_di_grazia", "colpi di grazia"), ("colpi_piu_forti", "colpi piu' forti"),
+                     ("critici", "critici messi a segno"), ("colpo_nemico_piu_forte", "colpo nemico piu' forte"),
+                     ("abilita_nemiche", "abilita' dei nemici (volte)"), ("alleati_caduti", "alleati caduti"))
+
+
+def _riga_scontro(sc: dict) -> str:
+    parti = []
+    for k, etichetta in ETICHETTE_SCONTRO:
+        if k in sc:
+            v = sc[k]
+            parti.append(f"{etichetta}: {' / '.join(_valore(x) for x in v) if isinstance(v, list) else _valore(v)}")
+    s = " | ".join(parti)
+    return s if len(s) <= 1500 else s[:1497] + "..."
 
 
 def _come_lista(v) -> list:
@@ -1080,6 +1153,10 @@ def riassunto_md(giorno: str, candidati, avvisi, giocatori, fuso: str = "Europe/
         for chiave, etichetta, limite in TESTI_MISSIONE:
             if fatti.get(chiave):
                 righe.append(f"   {etichetta}: {pulito(fatti[chiave], limite)}")
+        for chiave, etichetta in (("scontro_finale", "Scontro finale"), ("scontro", "Scontro")):
+            sc = _dict(fatti.get(chiave))
+            if sc:
+                righe.append(f"   {etichetta}: {_riga_scontro(sc)}")
         ins = fatti.get("insieme")
         if ins in INSIEME:
             riga = f"   Insieme: {INSIEME[ins]}"
