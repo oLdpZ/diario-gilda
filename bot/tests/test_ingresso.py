@@ -256,6 +256,15 @@ class TestRaccogli(unittest.TestCase):
         (s,) = [x for x in r.sessioni if x["sessione"]["id"] == "Realm-Gino-1793000000"]
         self.assertEqual([x["boss"] for x in s["scontri"]], ["Edwin VanCleef"])
 
+    def test_a_parita_vince_la_copia_piu_recente(self):
+        for nome in ("Abanar (famiglio)", "Abanar (famiglio di Mara)"):
+            doc = doc_di(GINO)
+            doc["scontri"] = [{"boss": "Edwin VanCleef", "from": 1, "to": 2, "ok": True, "caduti": [nome]}]
+            self.invia(f"{len(nome)}.json.gz", gz(doc))
+        r = ingresso.raccogli(self.d, "201", Stato())
+        (s,) = [x for x in r.sessioni if x["sessione"]["id"] == "Realm-Gino-1793000000"]
+        self.assertEqual(s["scontri"][0]["caduti"], ["Abanar (famiglio di Mara)"])
+
     def test_scontri_dalla_copia_con_episodi(self):
         doc = doc_di(GINO)
         doc["scontri"] = [{"boss": "Edwin VanCleef", "from": 1, "to": 2, "ok": True}]

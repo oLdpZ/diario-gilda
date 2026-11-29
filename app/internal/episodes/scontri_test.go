@@ -39,10 +39,10 @@ func TestScontroWhitemane(t *testing.T) {
 	if want := (Colpo{Who: "Gino", Spell: "Ambush", Target: "Scarlet Commander Mograine", Amount: 514, Crit: true}); sc.Colpi[0] != want {
 		t.Fatalf("colpo piu' forte: %+v", sc.Colpi[0])
 	}
-	if len(sc.Colpi) != 3 || sc.Colpi[1].Who != "Mara" || sc.Colpi[1].Amount != 126 || sc.Colpi[2].Who != "Abanar (famiglio)" {
+	if len(sc.Colpi) != 3 || sc.Colpi[1].Who != "Mara" || sc.Colpi[1].Amount != 126 || sc.Colpi[2].Who != "Abanar (famiglio di Mara)" {
 		t.Fatalf("colpi: %+v", sc.Colpi)
 	}
-	if !reflect.DeepEqual(sc.Critici, []NameCount{{"Abanar (famiglio)", 1}, {"Gino", 1}, {"Mara", 1}}) {
+	if !reflect.DeepEqual(sc.Critici, []NameCount{{"Abanar (famiglio di Mara)", 1}, {"Gino", 1}, {"Mara", 1}}) {
 		t.Fatalf("critici: %+v", sc.Critici)
 	}
 	wantG := []Grazia{{Vittima: "High Inquisitor Whitemane", Who: "Mara", Spell: "Mischia", Amount: 78},
@@ -50,7 +50,7 @@ func TestScontroWhitemane(t *testing.T) {
 	if !reflect.DeepEqual(sc.ColpiDiGrazia, wantG) {
 		t.Fatalf("colpi di grazia: %+v", sc.ColpiDiGrazia)
 	}
-	if !reflect.DeepEqual(sc.Caduti, []string{"Abanar (famiglio)"}) {
+	if !reflect.DeepEqual(sc.Caduti, []string{"Abanar (famiglio di Mara)"}) {
 		t.Fatalf("caduti: %+v", sc.Caduti)
 	}
 	if sc.ColpoNemico == nil || sc.ColpoNemico.Who != "Scarlet Commander Mograine" || sc.ColpoNemico.Amount != 175 {

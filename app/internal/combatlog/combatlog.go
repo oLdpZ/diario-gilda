@@ -41,6 +41,10 @@ type Event struct {
 	Amount    int64
 	Crit      bool
 	EnvType   string
+	// Dal blocco avanzato (danni e cure): l'unita' descritta e il suo padrone
+	// (per i famigli, il giocatore che li comanda). Vuoti senza blocco avanzato.
+	InfoGUID  string
+	OwnerGUID string
 }
 
 // MaxLine è la lunghezza massima di una riga; le righe più lunghe vengono saltate.
@@ -272,6 +276,11 @@ func parseBody(t time.Time, body string) (Event, bool) {
 		}
 	}
 	if !isDamage(sub) && !isHeal(sub) {
+		// SPELL_CAST_SUCCESS: il blocco avanzato descrive chi lancia (per un famiglio, anche il padrone)
+		if sub == "SPELL_CAST_SUCCESS" && len(f) >= 2 && strings.HasPrefix(f[0], "Pet-") && isGUID(f[1]) &&
+			f[1] != "0000000000000000" {
+			ev.InfoGUID, ev.OwnerGUID = f[0], f[1]
+		}
 		return ev, true
 	}
 	adv := 0
@@ -280,6 +289,9 @@ func parseBody(t time.Time, body string) (Event, bool) {
 	}
 	if adv >= len(f) {
 		return ev, true
+	}
+	if adv >= 2 && isGUID(f[1]) && f[1] != "0000000000000000" {
+		ev.InfoGUID, ev.OwnerGUID = f[0], f[1]
 	}
 	fillSuffix(&ev, sub, f[adv:])
 	return ev, true

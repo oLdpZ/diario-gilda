@@ -125,8 +125,11 @@ Regole del racconto:
   - **colpo nemico più forte** e **abilità dei nemici**: le minacce (una resurrezione, uno scudo divino,
     il sonno profondo): sono le svolte della battaglia, usale per far salire la tensione, ma non
     inventare l'ordine in cui sono avvenute se non lo dicono i dati;
-  - **alleati caduti**: chi è caduto nella mischia. I nomi con «(famiglio)» sono famigli (bestie, demoni
-    evocati), non gildani: chiamali come tali («il famiglio Abanar»).
+  - **alleati caduti**: chi è caduto nella mischia.
+  - **Famigli:** i nomi con «(famiglio di X)» sono famigli (la bestia di un cacciatore, il demone di uno
+    stregone), non gildani: raccontali come compagni di X («GattaMorta, la fiera di Orcomanno», «Abanar,
+    il demone evocato da Nyarlathotep»). Con «(famiglio)» senza padrone, non dire di chi è. Non dire che
+    sono bestie o demoni se non lo sai dalla classe del padrone: nel dubbio, «il famiglio».
   Numeri, colpi e nomi solo dalla riga: niente colpi, ferite o battute inventate. Questo pezzo può allungare
   la pagina fino a **800 caratteri** oltre i limiti di lunghezza scritti sotto.
 - **Cavalcatura: sempre in evidenza.** Ogni momento **Cavalcatura** (un giocatore ha ottenuto una nuova
