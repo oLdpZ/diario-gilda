@@ -103,6 +103,11 @@ Regole del racconto:
 - **Solo fatti presenti nei dati.** Niente nemici, oggetti, luoghi, numeri o dialoghi inventati. Puoi
   colorare (il tramonto, il vento, lo stato d'animo) ma non aggiungere eventi.
 - **Varietà:** se possibile dai spazio a giocatori diversi, non solo al primo della lista.
+- **Cavalcatura: sempre in evidenza.** Ogni momento **Cavalcatura** (un giocatore ha ottenuto una nuova
+  cavalcatura) va raccontato **per esteso**, sempre, ed è uno dei momenti principali della pagina: è un
+  traguardo che la gilda festeggia. Nomina la cavalcatura esattamente come nei dati, dove l'ha avuta, e,
+  se ci sono nei Fatti, il livello, l'oro speso per imparare a cavalcare e le missioni (riassumi la
+  **Trama** se c'è). Se più giocatori l'hanno avuta lo stesso giorno, festeggia ognuno.
 - **Almeno un momento buffo** se c'è (una morte per caduta o annegamento, wipe ripetuti, una fuga, una
   spesa folle), raccontato con la stessa solennità dei trionfi.
 - **Insieme o no:** se il candidato ha la riga `Insieme: nello stesso gruppo` (nel `.json`:
