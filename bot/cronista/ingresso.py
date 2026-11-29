@@ -112,6 +112,9 @@ def _da_json_gz(dati: bytes) -> tuple[list[dict], list[str]]:
     tr = doc.get("troncata")
     out = {"giocatore": doc["giocatore"], "interrotta": bool(doc.get("interrotta", False)),
            "troncata": tr if _intero(tr) else 0, "sessione": se, "combattimenti": comb}
+    scontri = doc.get("scontri")
+    if isinstance(scontri, list) and scontri:
+        out["scontri"] = [x for x in scontri if isinstance(x, dict)]
     if isinstance(doc.get("app"), str):
         out["app"] = doc["app"]
     return [out], _scartati(n)
@@ -221,8 +224,9 @@ def leggi_pacchetto(nome: str, dati: bytes) -> list[dict]:
     return sessioni
 
 
-def _chiave_migliore(s: dict) -> tuple[int, int]:
-    return conta_eventi(s), s["sessione"].get("stop") or 0
+def _chiave_migliore(s: dict) -> tuple[int, int, int]:
+    # a parita' vince il pacchetto con gli scontri dei boss (app piu' nuova, o sessione inviata di nuovo)
+    return conta_eventi(s), s["sessione"].get("stop") or 0, 1 if s.get("scontri") else 0
 
 
 def raccogli(d: Discord, servizio_id: str, stato: Stato) -> Raccolta:
@@ -287,6 +291,8 @@ def raccogli(d: Discord, servizio_id: str, stato: Stato) -> Raccolta:
         if not s["combattimenti"] and altra is not None:
             # copie unite: eventi dalla vincitrice, episodi (e app) dalla copia che li ha
             s = dict(s, combattimenti=altra["combattimenti"])
+            if altra.get("scontri"):
+                s["scontri"] = altra["scontri"]
             s.pop("manuale", None)
             if "app" in altra:
                 s["app"] = altra["app"]

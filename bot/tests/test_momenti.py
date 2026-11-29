@@ -837,3 +837,40 @@ class TestImpresa(unittest.TestCase):
         ev = self.eventi()
         ev[-1] = dict(ev[-1], ok=False)
         self.assertEqual(per_tipo(momenti.candidati([sessione("Ugo", ev)], {}), "impresa"), [])
+
+
+class TestScontro(unittest.TestCase):
+    """Lo scontro di tutto il gruppo (pacchetti nuovi) arriva nel riassunto, colpo per colpo."""
+
+    def test_scontro_finale_nell_impresa(self):
+        imp = TestImpresa()
+        s = sessione("Sciatalgia", imp.eventi())
+        s["scontri"] = [{"boss": "High Inquisitor Whitemane", "from": 4970, "to": 5000, "ok": True,
+                         "colpi": [{"who": "Sciatalgia", "spell": "Ambush", "target": "Scarlet Commander Mograine",
+                                    "amount": 514, "crit": True}],
+                         "critici": [{"name": "Nyarlathotep", "n": 7}],
+                         "colpoNemico": {"who": "High Inquisitor Whitemane", "spell": "Holy Smite",
+                                         "target": "Lestat", "amount": 466, "crit": False},
+                         "colpiDiGrazia": [{"vittima": "Scarlet Commander Mograine", "who": "Sciatalgia",
+                                            "spell": "Ambush", "amount": 514, "crit": True}],
+                         "caduti": ["GattaMorta (famiglio)"],
+                         "abilita": [{"name": "High Inquisitor Whitemane: Scarlet Resurrection", "n": 1}]},
+                        {"boss": "Altro", "to": 5000}]
+        (c,) = per_tipo(momenti.candidati([s], {}), "impresa")
+        sc = c["fatti"]["scontro_finale"]
+        self.assertEqual(sc["boss"], "High Inquisitor Whitemane")
+        self.assertEqual(sc["colpi_di_grazia"],
+                         ["Scarlet Commander Mograine finito da Sciatalgia con Ambush: 514 CRITICO"])
+        self.assertEqual(sc["durata_secondi"], 30)
+        md = momenti.riassunto_md("2026-11-29", [c], [], {"Sciatalgia": "maschio"})
+        riga = [r for r in md.splitlines() if "Scontro finale:" in r][0]
+        for pezzo in ("colpi di grazia: Scarlet Commander Mograine finito da Sciatalgia con Ambush: 514 CRITICO",
+                      "Sciatalgia con Ambush: 514 CRITICO su Scarlet Commander Mograine", "Nyarlathotep 7",
+                      "High Inquisitor Whitemane con Holy Smite: 466 su Lestat", "Scarlet Resurrection",
+                      "alleati caduti: GattaMorta (famiglio)"):
+            self.assertIn(pezzo, riga)
+        self.assertNotIn("scontro", [r for r in md.splitlines() if "Fatti:" in r][0])
+
+    def test_senza_scontri_nessuna_riga(self):
+        (c,) = per_tipo(momenti.candidati([sessione("Ugo", TestImpresa().eventi())], {}), "impresa")
+        self.assertNotIn("scontro_finale", c["fatti"])

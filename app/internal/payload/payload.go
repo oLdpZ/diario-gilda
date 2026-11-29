@@ -30,12 +30,19 @@ type document struct {
 	Troncata      int                `json:"troncata,omitempty"`
 	Sessione      session            `json:"sessione"`
 	Combattimenti []episodes.Episode `json:"combattimenti"`
+	Scontri       []episodes.Scontro `json:"scontri,omitempty"`
 }
 
 // Build produce nome e contenuto del file da inviare. Non modifica s ne' eps.
 // Se il file supera MaxUpload toglie prima le liste dettagliate degli episodi,
 // poi gli eventi piu' vecchi (campo "troncata" = quanti ne ha tolti).
 func Build(player, appVersion string, s addondata.Session, eps []episodes.Episode, interrupted bool) (string, []byte, error) {
+	return BuildConScontri(player, appVersion, s, eps, nil, interrupted)
+}
+
+// BuildConScontri e' Build con i riassunti degli incontri con i boss (episodes.BuildScontri).
+func BuildConScontri(player, appVersion string, s addondata.Session, eps []episodes.Episode, fights []episodes.Scontro,
+	interrupted bool) (string, []byte, error) {
 	name := "sessione_" + sanitize(player) + "_" + sanitize(s.ID) + ".json.gz"
 	raw := make([]json.RawMessage, len(s.Events))
 	for i, e := range s.Events {
@@ -48,6 +55,7 @@ func Build(player, appVersion string, s addondata.Session, eps []episodes.Episod
 	doc := document{
 		Formato: 1, Giocatore: player, App: appVersion, Interrotta: interrupted,
 		Sessione: session{Session: s, Events: raw}, Combattimenti: append([]episodes.Episode{}, eps...),
+		Scontri: fights,
 	}
 	data, err := encode(doc)
 	if err != nil {
@@ -63,6 +71,7 @@ func Build(player, appVersion string, s addondata.Session, eps []episodes.Episod
 		doc.Combattimenti[i].Healers = []episodes.NameAmount{}
 		doc.Combattimenti[i].Kills = []episodes.NameCount{}
 	}
+	doc.Scontri = nil
 	if data, err = encode(doc); err != nil {
 		return "", nil, err
 	}
