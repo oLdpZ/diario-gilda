@@ -242,11 +242,13 @@ def raccogli(d: Discord, servizio_id: str, stato: Stato) -> Raccolta:
 
     def aggiungi(s: dict, mid: str) -> None:
         id_ = s["sessione"]["id"]
-        if s["combattimenti"] and (id_ not in con_episodi or _chiave_migliore(s)
-                                   > _chiave_migliore(con_episodi[id_])):
+        # a parita' vince il messaggio piu' recente: una sessione inviata di nuovo con un'app piu' nuova
+        nuova = (_chiave_migliore(s), int(mid))
+        if s["combattimenti"] and (id_ not in con_episodi or nuova
+                                   > (_chiave_migliore(con_episodi[id_]), int(msg_episodi[id_]))):
             con_episodi[id_] = s
             msg_episodi[id_] = mid
-        if id_ not in migliori or _chiave_migliore(s) > _chiave_migliore(migliori[id_]):
+        if id_ not in migliori or nuova > (_chiave_migliore(migliori[id_]), int(r.messaggi[id_])):
             migliori[id_] = s
             r.messaggi[id_] = mid
 

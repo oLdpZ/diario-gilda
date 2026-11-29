@@ -79,9 +79,32 @@ func nomeBreve(n string) string {
 	return n
 }
 
-// nomeAlleato e' nomeBreve, con "(famiglio)" per i famigli: non sono giocatori della gilda.
-func nomeAlleato(name, guid string) string {
+// padroni impara dal blocco avanzato di chi sono i famigli: GUID del famiglio -> nome del padrone.
+func padroni(evs []combatlog.Event) map[string]string {
+	nomi := map[string]string{} // GUID del giocatore -> nome
+	for _, e := range evs {
+		if strings.HasPrefix(e.SrcGUID, "Player-") && e.SrcName != "" {
+			nomi[e.SrcGUID] = nomeBreve(e.SrcName)
+		}
+		if strings.HasPrefix(e.DstGUID, "Player-") && e.DstName != "" {
+			nomi[e.DstGUID] = nomeBreve(e.DstName)
+		}
+	}
+	out := map[string]string{}
+	for _, e := range evs {
+		if strings.HasPrefix(e.InfoGUID, "Pet-") && strings.HasPrefix(e.OwnerGUID, "Player-") && nomi[e.OwnerGUID] != "" {
+			out[e.InfoGUID] = nomi[e.OwnerGUID]
+		}
+	}
+	return out
+}
+
+// nomeAlleato e' nomeBreve, con "(famiglio di X)" per i famigli: non sono giocatori della gilda.
+func nomeAlleato(name, guid string, pad map[string]string) string {
 	if strings.HasPrefix(guid, "Pet-") && name != "" {
+		if p := pad[guid]; p != "" {
+			return nomeBreve(name) + " (famiglio di " + p + ")"
+		}
 		return nomeBreve(name) + " (famiglio)"
 	}
 	return nomeBreve(name)
@@ -102,6 +125,11 @@ func BuildScontri(s addondata.Session, evs []combatlog.Event) []Scontro {
 		sc := Scontro{Boss: name, From: w.lo + scontroPad, To: w.hi - scontroPad, Ok: ok,
 			Colpi: []Colpo{}, Critici: []NameCount{}, ColpiDiGrazia: []Grazia{}, Caduti: []string{}, Abilita: []NameCount{}}
 		start := sort.Search(len(evs), func(i int) bool { return evs[i].Time.Unix() >= w.lo })
+		end := start
+		for end < len(evs) && evs[end].Time.Unix() <= w.hi {
+			end++
+		}
+		pad := padroni(evs[start:end])
 		top := map[string]Colpo{}
 		crit := map[string]int{}
 		last := map[string]Colpo{} // GUID del nemico -> ultimo colpo ricevuto
@@ -113,7 +141,7 @@ func BuildScontri(s addondata.Session, evs []combatlog.Event) []Scontro {
 			case isDamage(e.Sub) && !strings.HasPrefix(e.Sub, "ENVIRONMENTAL_") && e.Amount > 0:
 				c := Colpo{Who: nomeBreve(e.SrcName), Spell: spellOf(e), Target: nomeBreve(e.DstName), Amount: e.Amount, Crit: e.Crit}
 				if alleato(e.SrcGUID, e.SrcFlags) {
-					c.Who = nomeAlleato(e.SrcName, e.SrcGUID)
+					c.Who = nomeAlleato(e.SrcName, e.SrcGUID, pad)
 					if c.Who == "" {
 						continue
 					}
@@ -127,7 +155,7 @@ func BuildScontri(s addondata.Session, evs []combatlog.Event) []Scontro {
 						last[e.DstGUID] = c
 					}
 				} else if e.SrcFlags&hostileFlag != 0 && alleato(e.DstGUID, e.DstFlags) {
-					c.Target = nomeAlleato(e.DstName, e.DstGUID)
+					c.Target = nomeAlleato(e.DstName, e.DstGUID, pad)
 					if nemico == nil || c.Amount > nemico.Amount {
 						cc := c
 						nemico = &cc
@@ -137,7 +165,7 @@ func BuildScontri(s addondata.Session, evs []combatlog.Event) []Scontro {
 				abil[e.SrcName+": "+e.SpellName]++
 			case e.Sub == "UNIT_DIED":
 				if alleato(e.DstGUID, e.DstFlags) {
-					sc.Caduti = append(sc.Caduti, nomeAlleato(e.DstName, e.DstGUID))
+					sc.Caduti = append(sc.Caduti, nomeAlleato(e.DstName, e.DstGUID, pad))
 				} else if c, seen := last[e.DstGUID]; seen && len(sc.ColpiDiGrazia) < maxGrazia {
 					sc.ColpiDiGrazia = append(sc.ColpiDiGrazia, Grazia{Vittima: e.DstName, Who: c.Who, Spell: c.Spell, Amount: c.Amount, Crit: c.Crit})
 				}
