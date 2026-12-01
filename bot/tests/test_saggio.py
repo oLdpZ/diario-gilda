@@ -79,6 +79,38 @@ class TestTesto(unittest.TestCase):
         bl = T.blocchi("Cronache", "Una frase abbastanza lunga da stare da sola, davvero. Cadde.")
         self.assertEqual(bl[1], ["Una frase abbastanza lunga da stare da sola, davvero. Cadde."])
 
+    def test_per_la_voce(self):
+        d = {"_nota": "x", "Nyarlathotep": "Niarlatòtep", "GattaMorta": "Gatta Morta", "Elu": "Èlu"}
+        self.assertEqual(T.per_la_voce("Nyarlathotep e GattaMorta, poi Elu. Nyarlathotep!", d),
+                         "Niarlatòtep e Gatta Morta, poi Èlu. Niarlatòtep!")
+        # solo parole intere: Elune e Nyarlathotepx restano come sono; anche dopo l'apostrofo nessun cambio
+        self.assertEqual(T.per_la_voce("Elune, Nyarlathotepx, dell'Elu", d), "Elune, Nyarlathotepx, dell'Elu")
+        self.assertEqual(T.per_la_voce("testo", {}), "testo")
+
+    def test_dizionario_di_pronuncia_valido(self):
+        from bot.saggio import voce
+        d = voce.pronuncia()
+        self.assertIn("Nyarlathotep", d)
+        self.assertTrue(all(isinstance(v, str) and v for v in d.values()))
+
+    def test_la_voce_legge_la_pronuncia_i_sottotitoli_no(self):
+        import tempfile, wave, io
+        from pathlib import Path
+        from bot.saggio import voce
+        letti = []
+
+        def parla(testo, chiave):
+            letti.append(testo)
+            b = io.BytesIO()
+            with wave.open(b, "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(bytes(4800))
+            return b.getvalue()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            _, tempi, _ = voce.leggi([["Nyarlathotep scaglia uno Shadow Bolt da 536 sul nemico."]], Path(tmp), "k", parla)
+        self.assertIn("Niarlatòtep", letti[0])
+        self.assertIn("Nyarlathotep", tempi[0]["testo"])
+
     def test_pezzi_sottotitoli(self):
         t = "parola " * 40
         for p in T.pezzi(t):

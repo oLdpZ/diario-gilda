@@ -24,6 +24,16 @@ STILE = ("Narrate like a sly, excited old goblin chronicler telling the guild's 
 VELOCITA = 1.05
 PAUSA_FRASE, PAUSA_PARAGRAFO = 0.55, 1.1
 TENTATIVI = 3
+PRONUNCIA_FILE = Path(__file__).resolve().parent / "risorse" / "pronuncia.json"
+
+
+def pronuncia() -> dict[str, str]:
+    """Dizionario dei nomi da pronunciare in un altro modo (vuoto se il file manca o è rotto)."""
+    try:
+        d = json.loads(PRONUNCIA_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return d if isinstance(d, dict) else {}
 
 
 class ErroreVoce(Exception):
@@ -73,12 +83,13 @@ def leggi(blocchi: list[list[str]], cartella: Path, chiave: str, parla=tts) -> t
     cartella.mkdir(parents=True, exist_ok=True)
     uscita = cartella / "voce.wav"
     tempi, t, n, param = [], 0.0, 0, None
+    nomi = pronuncia()
     with wave.open(str(uscita), "wb") as w:
         for pi, par in enumerate(blocchi):
             for bi, testo in enumerate(par):
                 grezzo = cartella / f"b{n:03d}.wav"
                 veloce = cartella / f"v{n:03d}.wav"
-                grezzo.write_bytes(parla(testo, chiave))
+                grezzo.write_bytes(parla(T.per_la_voce(testo, nomi), chiave))  # sottotitoli: `testo`
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(grezzo), "-af", f"atempo={VELOCITA}",
                                 "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", str(veloce)], check=True)
                 with wave.open(str(veloce)) as r:
