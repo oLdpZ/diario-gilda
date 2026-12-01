@@ -27,7 +27,7 @@ TESTI_MISSIONE = (("trama", "Trama", 600), ("obiettivi", "Obiettivi", 300), ("co
 SALTA = (TypeError, ValueError, KeyError, AttributeError, IndexError, OverflowError)
 
 NOMI_TIPO = {
-    "drop": "Bottino", "boss_ucciso": "Boss ucciso", "wipe_ripetuti": "Wipe ripetuti", "fuga": "Fuga",
+    "drop": "Bottino", "boss_ucciso": "Boss ucciso", "wipe_ripetuti": "Wipe", "fuga": "Fuga",
     "salvataggio": "Salvataggio", "morte": "Morte", "duello": "Duello", "livello": "Livello",
     "prima_visita": "Prima visita", "spesa": "Spesa", "missione_abbandonata": "Missione abbandonata",
     "missione": "Missione", "livelli": "Livelli", "cavalcatura": "Cavalcatura",
@@ -364,18 +364,26 @@ def _da_boss(g: str, p: dict, cont: dict) -> list[dict]:
             fatti["scontro"] = sc
         out.append(_cand("boss_ucciso", 50 + 10 * n_wipe, _int(e["t"]), _dove(e), g, fatti, perche,
                          _zona(e), _finestra(e)))
-    for key, ws in wipe.items():
-        if len(ws) >= 3:
+    for key, ws in wipe.items():  # boss mai abbattuti oggi: anche un solo wipe e' un momento
+        if ws:
             e = ws[-1]
             nome = _str(e.get("name")) or key
             fatti = {"boss": nome, "boss_id": key, "wipe": len(ws)}
+            size = _int(e.get("size"))
+            if size:
+                fatti["gruppo"] = size
+            sc = _scontro_di(p, e)
+            if sc:
+                fatti["scontro"] = sc
             prima = _int(_dict(prec.get(f"{g}|{key}")).get("tentativi")) or 0
-            perche = f"{len(ws)} wipe su {nome} senza riuscire ad abbatterlo"
+            perche = (f"{len(ws)} wipe su {nome} senza riuscire ad abbatterlo" if len(ws) > 1
+                      else f"Un wipe su {nome}, che resta in piedi")
             if prima > 0:
                 fatti["tentativi_totali"] = prima + oggi[key]
                 perche += f" ({prima + oggi[key]} tentativi in tutto)"
             fin = (_finestra(ws[0])[0], _finestra(ws[-1])[1])
-            out.append(_cand("wipe_ripetuti", 40, _int(e["t"]), _dove(e), g, fatti, perche, _zona(e), fin))
+            punti = 40 if len(ws) >= 3 else 30 if len(ws) == 2 else 20
+            out.append(_cand("wipe_ripetuti", punti, _int(e["t"]), _dove(e), g, fatti, perche, _zona(e), fin))
     # bottino
     verde_dato = False
     for e in _di_tipo(p, "loot"):
