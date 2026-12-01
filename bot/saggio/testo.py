@@ -103,6 +103,17 @@ def blocchi(titolo: str, testo: str) -> list[list[str]]:
     return out
 
 
+def per_la_voce(testo: str, pronuncia: dict[str, str]) -> str:
+    """Il testo che la voce legge: ogni nome del dizionario (parola intera, anche col possessivo «di»)
+    diventa la sua grafia di pronuncia. I sottotitoli usano il testo originale."""
+    voci = {k: v for k, v in pronuncia.items() if not k.startswith("_") and isinstance(v, str) and v}
+    if not voci:
+        return testo
+    nomi = sorted(voci, key=len, reverse=True)  # i nomi lunghi prima (GattaMorta prima di Gatta)
+    schema = re.compile(r"(?<![\w'’])(" + "|".join(map(re.escape, nomi)) + r")(?!\w)")
+    return schema.sub(lambda m: voci[m.group(1)], testo)
+
+
 def pezzi(testo: str, maxc: int = MAX_SOTTOTITOLO) -> list[str]:
     """Una riga di sottotitolo alla volta: a parole, chiudendo dopo virgole e punti se è già lunga."""
     out, cur = [], ""
