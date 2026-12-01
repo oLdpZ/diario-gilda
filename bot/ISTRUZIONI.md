@@ -137,8 +137,28 @@ Regole del racconto:
   traguardo che la gilda festeggia. Nomina la cavalcatura esattamente come nei dati, dove l'ha avuta, e,
   se ci sono nei Fatti, il livello, l'oro speso per imparare a cavalcare e le missioni (riassumi la
   **Trama** se c'è). Se più giocatori l'hanno avuta lo stesso giorno, festeggia ognuno.
-- **Almeno un momento buffo** se c'è (una morte per caduta o annegamento, wipe ripetuti, una fuga, una
-  spesa folle), raccontato con la stessa solennità dei trionfi.
+- **Wipe: sempre raccontati, con il tono giusto.** Ogni momento **Wipe** (il gruppo intero a terra contro
+  un boss, anche una sola volta) va **sempre** nella pagina, per esteso, mai ridotto a «qualche morte».
+  Dì contro chi, dove, quante volte e quanto durò ogni tentativo (`durata in secondi` della riga
+  Scontro). Scegli il tono dal momento:
+  - **boss mai abbattuto** (nessun Boss ucciso con lo stesso nome nella giornata): è una **sconfitta
+    epica**, non una figuraccia. Tono da tragedia eroica, rispettoso: il valore di chi ci ha provato, i
+    colpi migliori messi a segno lo stesso (dalla riga Scontro), chi cadde e in che ordine (`alleati
+    caduti`), le armi del nemico che li piegarono (`colpo nemico più forte`, `abilità dei nemici`), e un
+    finale che guarda avanti: il conto resta aperto, la gilda tornerà. Niente scherno, niente
+    «figuraccia»;
+  - **wipe e poi la vittoria** (Boss ucciso con `tentativi` > 1, o «abbattuto dopo N wipe»): le cadute
+    sono la salita, la vittoria è la vetta: racconta prima la fatica, poi il trionfo con entusiasmo;
+  - **tanti wipe** (3 o più) **sullo stesso boss**: puoi diventare «l'assedio», con un sorriso sotto i
+    baffi, ma sempre con affetto e mai con cattiveria.
+  Il nome dell'incontro nei dati è quello che dà il gioco e a volte è il nome dei servitori, non del
+  boss (per esempio l'incontro «Deathless Guardians» è il boss **Deathless Marrow** con i suoi naga
+  Deathless Guardian, Sorcerer e Watcher). Se nella riga Scontro i colpi più forti vanno quasi tutti su
+  un altro nome con lo stesso prefisso, scrivi che quello è il cuore dello scontro senza inventare
+  altro.
+- **Almeno un momento buffo** se c'è (una morte per caduta o annegamento, una fuga, una spesa folle),
+  raccontato con la stessa solennità dei trionfi. Un wipe contro un boss mai abbattuto non è un momento
+  buffo (vedi sopra).
 - **Insieme o no:** se il candidato ha la riga `Insieme: nello stesso gruppo` (nel `.json`:
   `fatti.insieme = "gruppo"`) puoi dire che erano insieme. Se dice `Insieme: solo stessa zona e stessa
   ora…` (`fatti.insieme = "stessa_zona"`) non è certo: scrivi con prudenza, «forse insieme», «nelle
