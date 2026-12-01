@@ -126,6 +126,15 @@ class TestRegole(unittest.TestCase):
         (w,) = per_tipo(momenti.candidati([sessione("Ugo", ev)], {}), "wipe_ripetuti")
         self.assertEqual((w["punti"], w["fatti"]["wipe"], w["quando"]), (40, 4, 400))
 
+    def test_pochi_wipe_su_boss_non_abbattuto(self):
+        # Drowned City 30/11: due wipe sui Deathless Guardians, mai abbattuti
+        for n, punti in ((1, 20), (2, 30), (3, 40)):
+            ev = [{"t": 100 * i, "k": "encounter", "inst": "The Drowned City", "id": 7,
+                   "name": "Deathless Guardians", "ok": False, "size": 5} for i in range(1, n + 1)]
+            (w,) = per_tipo(momenti.candidati([sessione("Ugo", ev)], {}), "wipe_ripetuti")
+            self.assertEqual((w["punti"], w["fatti"]["wipe"], w["fatti"]["boss"]), (punti, n, "Deathless Guardians"))
+            self.assertIn("Deathless Guardians", w["perche"])
+
     def test_morti_speciali_e_singole(self):
         ev = [{"t": 100, "k": "death", "z": "Barrens", "breath": True},
               {"t": 200, "k": "death", "z": "Barrens"},
