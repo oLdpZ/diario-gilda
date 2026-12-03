@@ -19,7 +19,8 @@ STILE_SUB = ("FontName=IM FELL English,Fontsize=22,PrimaryColour=&H00E3EEF5,Outl
 
 
 def comando(totale: float, uscita: str, crf: int = 27, bitrate: int | None = None,
-            altezza: int = 720, larghezza_clip: int = 1280, altezza_clip: int = 720) -> list[str]:
+            altezza: int = 720, larghezza_clip: int = 1280, altezza_clip: int = 720,
+            audio: int = 80) -> list[str]:
     """Le due clip girano in loop per tutto il video; maschera.raw (un valore per fotogramma)
     decide quanto si vede «parla» sopra «silenzio»."""
     args = ["ffmpeg", "-v", "error", "-y",
@@ -48,7 +49,7 @@ def comando(totale: float, uscita: str, crf: int = 27, bitrate: int | None = Non
     video += ["-crf", str(crf)] if bitrate is None else \
         ["-b:v", str(bitrate), "-maxrate", str(int(bitrate * 1.3)), "-bufsize", str(bitrate * 2)]
     return args + ["-filter_complex", ";".join(f), "-map", "[v]", "-map", "[a]", *video,
-                   "-c:a", "aac", "-b:a", "80k", "-ar", "48000", "-movflags", "+faststart",
+                   "-c:a", "aac", "-b:a", f"{audio}k", "-ar", "48000", "-movflags", "+faststart",
                    "-t", f"{totale:.3f}", uscita]
 
 
@@ -66,9 +67,13 @@ def monta(cartella: Path, voce_wav: Path, tempi: list[dict], durata_voce: float)
     pesi = T.maschera(tempi, INTRO, totale, FPS)
     (cartella / "maschera.raw").write_bytes(b"".join(bytes([v]) * (MW * MH) for v in pesi))
     uscita = cartella / "cronaca.mp4"
-    prove = [dict(crf=27)]
-    budget = int((LIMITE * 8 / totale - 80_000) * 0.92)
-    prove += [dict(bitrate=max(budget, 150_000)), dict(bitrate=max(budget, 120_000), altezza=540)]
+    def budget(audio_k: int) -> int:  # bit al secondo per il video, con margine per il contenitore
+        return int((LIMITE * 8 / totale - audio_k * 1000) * 0.92)
+    prove = [dict(crf=27), dict(bitrate=max(budget(80), 150_000)),
+             dict(bitrate=max(budget(80), 120_000), altezza=540),
+             # pagine lunghe (oltre i 6 minuti): voce piu' leggera, poi risoluzione piu' bassa
+             dict(bitrate=max(budget(48), 90_000), altezza=540, audio=48),
+             dict(bitrate=max(budget(40), 60_000), altezza=360, audio=40)]
     for p in prove:
         subprocess.run(comando(totale, uscita.name, **p), cwd=cartella, check=True)
         mb = uscita.stat().st_size

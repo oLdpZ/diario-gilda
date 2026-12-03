@@ -167,3 +167,28 @@ class TestBocca(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestVideoPesante(unittest.TestCase):
+    """Pagine lunghe (Drowned City, 3/12: 416 s, 10,7 MB al ripiego vecchio): servono altri ripieghi."""
+
+    def test_pagina_lunga_scende_ad_audio_leggero(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        from bot.saggio import video as V
+        prove = []
+
+        def finto_ffmpeg(args, cwd, check):
+            # stima del peso: (video + audio) * durata, come i run veri (120k+80k a 540p = 10,7 MB)
+            b = int(args[args.index("-b:v") + 1]) if "-b:v" in args else 600_000
+            a = int(args[args.index("-b:a") + 1].rstrip("k")) * 1000
+            prove.append((b, a))
+            Path(cwd, "cronaca.mp4").write_bytes(b"x" * int((b + a) * 1.03 * 416 / 8))
+
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(V.subprocess, "run", finto_ffmpeg):
+            Path(d, "voce.wav").write_bytes(b"")
+            out = V.monta(Path(d), Path(d, "voce.wav"), [{"testo": "Prova.", "da": 0.0, "a": 1.0}],
+                          416 - V.INTRO - V.CODA)
+            self.assertLessEqual(out.stat().st_size, V.LIMITE)
+        self.assertEqual(prove[-1][1], 48_000)
