@@ -93,6 +93,7 @@ class TestTesto(unittest.TestCase):
         self.assertIn("Nyarlathotep", d)
         self.assertTrue(all(isinstance(v, str) and v for v in d.values()))
 
+    @unittest.skipUnless(__import__("shutil").which("ffmpeg"), "serve ffmpeg (non c'è sul runner della CI)")
     def test_la_voce_legge_la_pronuncia_i_sottotitoli_no(self):
         import tempfile, wave, io
         from pathlib import Path
