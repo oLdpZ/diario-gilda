@@ -19,4 +19,7 @@ Ogni annuncio vale **solo** per la pagina della giornata indicata (la data `AAAA
   compreso: non commentare i suoi numeri più bassi).
 - **Benvenuto a Gregory.** Per **Gregory** questa è stata la **prima serata insieme al gruppo**: fagli i
   **complimenti** e dagli il benvenuto con calore, come a un nuovo compagno d'arme che ha varcato le porte
-  di Krol'dok al fianco della gilda e ne è uscito vittorioso.
+  di Krol'dok al fianco della gilda e ne è uscito vittorioso. E fagli i complimenti per il **grande lavoro
+  come healer** del gruppo: è stato lui a tenere in piedi i compagni contro ogre e cultisti, ed è per
+  questo che nel registro dei danni sta in fondo (il suo compito era curare, non colpire). Racconta le sue
+  cure con onore, alla pari dei colpi di Sciatalgia, senza inventare numeri di cure.
