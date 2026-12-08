@@ -17,3 +17,6 @@ Ogni annuncio vale **solo** per la pagina della giornata indicata (la data `AAAA
   racconto dell'istanza: la lama del Fulminante che falcia ogre e cultisti, la più affilata della
   fortezza. Usa solo questi numeri. Gli altri citali con onore, **senza prendere in giro nessuno** (Gregory
   compreso: non commentare i suoi numeri più bassi).
+- **Benvenuto a Gregory.** Per **Gregory** questa è stata la **prima serata insieme al gruppo**: fagli i
+  **complimenti** e dagli il benvenuto con calore, come a un nuovo compagno d'arme che ha varcato le porte
+  di Krol'dok al fianco della gilda e ne è uscito vittorioso.
