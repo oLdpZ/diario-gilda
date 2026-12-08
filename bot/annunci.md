@@ -10,3 +10,10 @@ Ogni annuncio vale **solo** per la pagina della giornata indicata (la data `AAAA
   **generosissima donazione** di **Nyarlathotep**, **Lestat** e **Sciatalgia**. Mettilo in evidenza:
   un annuncio solenne, da araldo, con la gratitudine di tutta la gilda per i tre donatori. Non dire
   quanto hanno donato né quando arriveranno: «presto», «ormai vicini».
+- **I grandi danni di Sciatalgia a Krol'dok Stronghold.** Il registro dei danni della serata (Danni
+  inflitti, letto alle 23:10 dopo l'istanza) mette **Sciatalgia Fulminante al primo posto** con **432 K**
+  di danni (**167,2** al secondo), davanti a Nyarlathotep Alighieri (289 K, 112,0), Lestat Delacroix (272 K,
+  105,2), Elu Shadehoof (233 K, 90,2) e Gregory Agamand (45.868, 17,7). Mettilo in evidenza dentro il
+  racconto dell'istanza: la lama del Fulminante che falcia ogre e cultisti, la più affilata della
+  fortezza. Usa solo questi numeri. Gli altri citali con onore, **senza prendere in giro nessuno** (Gregory
+  compreso: non commentare i suoi numeri più bassi).
