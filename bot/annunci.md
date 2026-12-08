@@ -23,3 +23,8 @@ Ogni annuncio vale **solo** per la pagina della giornata indicata (la data `AAAA
   come healer** del gruppo: è stato lui a tenere in piedi i compagni contro ogre e cultisti, ed è per
   questo che nel registro dei danni sta in fondo (il suo compito era curare, non colpire). Racconta le sue
   cure con onore, alla pari dei colpi di Sciatalgia, senza inventare numeri di cure.
+- **La fortuna sfacciata di Lestat.** A Krol'dok Stronghold **Lestat** ha avuto una fortuna nei drop
+  **estrema**: ha preso **praticamente tutto lui**. Rendilo ben presente, con un sorriso affettuoso (la
+  dea della fortuna che quella sera sedeva sulla sua spalla, i forzieri degli ogre che si aprivano solo
+  per lui, i compagni che guardavano il bottino passare di mano). Nomina gli oggetti **solo** se sono nei
+  dati di Lestat (i suoi momenti di bottino); altrimenti non nominarne nessuno e non inventarli.
