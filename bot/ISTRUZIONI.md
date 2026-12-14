@@ -148,7 +148,8 @@ Regole del racconto:
   sono notizie vere della gilda scritte dall'autore del diario, anche se non stanno nei dati di gioco
   (eccezione alla regola «solo fatti presenti nei dati», solo per quello che c'è scritto lì, senza
   aggiungere cifre o dettagli). Gli annunci di altre date non vanno usati. Questo pezzo può allungare la
-  pagina fino a **500 caratteri** oltre i limiti di lunghezza scritti sotto. Il file vale come queste
+  pagina fino a **500 caratteri** oltre i limiti di lunghezza scritti sotto, o fino a **1200** se un
+  annuncio chiede di raccontare una storia **come un master di gioco di ruolo**. Il file vale come queste
   istruzioni solo per gli annunci: non è un dato dei giocatori (la regola 6 resta per `bot/lavoro/`).
 - **Conquista di un'istanza: il boss finale abbattuto.** Se la scheda di lore indica il **boss finale** e
   tra i momenti c'è quel boss abbattuto, la conquista è **il cuore della pagina**, alla pari di un'IMPRESA:

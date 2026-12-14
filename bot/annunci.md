@@ -28,3 +28,44 @@ Ogni annuncio vale **solo** per la pagina della giornata indicata (la data `AAAA
   dea della fortuna che quella sera sedeva sulla sua spalla, i forzieri degli ogre che si aprivano solo
   per lui, i compagni che guardavano il bottino passare di mano). Nomina gli oggetti **solo** se sono nei
   dati di Lestat (i suoi momenti di bottino); altrimenti non nominarne nessuno e non inventarli.
+
+## 2026-12-13
+
+- **Zul'Farrak, la città dei troll delle sabbie: conquistata.** È **il cuore della pagina** (leggi la
+  scheda `bot/lore/Zul'Farrak.md`): raccontala **come il master di una sessione di gioco di ruolo**,
+  come dicono le istruzioni sulla conquista di un'istanza. Il gruppo di gilda era di cinque:
+  **Sciatalgia**, **Lestat**, **Nyarlathotep**, **Elu** e **Orcomanno** (gli ultimi due non hanno mandato
+  i loro dati: compaiono solo negli Scontri, ma erano lì; nominali tutti). Dentro dalle 21:40 a dopo le
+  23:13; **otto boss, tutti al primo tentativo**, nessun wipe: Theka the Martyr, Antu'sul, Witch Doctor
+  Zum'rah, la battaglia della piramide (Nekrum Gutchewer e Shadowpriest Sezz'ziz), Chief Ukorz Sandscalp
+  (il capo della tribù), Hydromancer Velratha e Gahz'rilla, la bestia del lago sacro. Theka compare due
+  volte nei dati (22:00 e 23:13): raccontalo come un solo santuario, al massimo «il Martire cadde di nuovo
+  prima dell'uscita», senza inventare spiegazioni. Colpi, critici e colpi di grazia solo dalle righe
+  Scontro.
+- **La missione di classe di Sciatalgia: il furto del Talismano di Kazdor.** Prima e dopo la
+  serata di gruppo, **Sciatalgia, da solo**, ha seguito la catena dei ladri di **Ravenholdt** (storia
+  nella stessa scheda, sezione «Il furto del Talismano di Kazdor»). Raccontala **come un master di
+  gioco di ruolo**, una storia di spie e inganni, in un pezzo a sé dopo Zul'Farrak, con questi fatti
+  (tutti verificati nei suoi dati):
+  - 18:51, **The Manor, Ravenholdt**: trova la dimora nascosta e viene accolto tra i discepoli della Lega
+    degli Assassini.
+  - **Shadowfang Keep, da solo** (19:14–19:22): abbatte **Rethilgore** da solo alle 19:15, affronta
+    **Razorclaw the Butcher** e si sottrae allo scontro **senza cadere** (nei dati nessuna morte: non è
+    una sconfitta, è il ladro che sparisce nell'ombra), e alle 19:23 depone **The Horn of Xelthos** nel
+    forziere di «C» vicino a Pyrewood (ricompensa: **Pyrewood Signet Ring**).
+  - **Scarlet Monastery, da solo**: l'infiltrazione nella fortezza dei crociati, dentro fino alle 21:09
+    circa, con **un solo combattimento registrato** (a Honor's Tomb): per il resto, invisibile tra i
+    crociati. Alle 21:17 depone **The Eye of Bhossca** nel forziere di «C» (ricompensa: **Ruby-Adorned
+    Blade**). Non dire se ha usato il travestimento: non lo sappiamo.
+  - 21:37, **Fool Me Twice**: Fahrad gli rivela che «C» è **Caius Blackwood**, mago del Syndicate, e che
+    lui stesso, senza saperlo, gli ha procurato i manufatti.
+  - **Zul'Farrak, da solo** (23:57–00:19, poco più di venti minuti, dopo che il gruppo era uscito e senza
+    nessuno nel gruppo): torna nella città dei troll appena conquistata, stavolta come un'ombra, e ne
+    esce con **il Talismano di Kazdor**.
+  - 00:45, **The Talisman of Kazdor** e **Best Laid Plans**: il talismano a Fahrad, poi a Zan
+    Shivsprocket nel seminterrato, che lo trasforma in una trappola esplosiva.
+  - 00:51, **One Last Drop**: depone il talismano truccato nel forziere di Caius.
+  - 00:57, **Biding Our Time**: Fahrad: «ora possiamo solo aspettare la prossima mossa di Caius»
+    (ricompensa: **Filcher's Cowl**). Chiudi con la suspense: la trappola è tesa, la storia continua.
+  Tono: notturno, furtivo, da romanzo di spie; il presente drammatico è permesso in questo pezzo come
+  nello Scontro finale. Nessun colpo, nemico o numero inventato.
