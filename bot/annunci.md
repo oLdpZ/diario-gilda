@@ -69,3 +69,42 @@ Ogni annuncio vale **solo** per la pagina della giornata indicata (la data `AAAA
     (ricompensa: **Filcher's Cowl**). Chiudi con la suspense: la trappola è tesa, la storia continua.
   Tono: notturno, furtivo, da romanzo di spie; il presente drammatico è permesso in questo pezzo come
   nello Scontro finale. Nessun colpo, nemico o numero inventato.
+
+## 2026-12-18
+
+- **Alcaz Prison, la prigione segreta dell'isola di Alcaz: conquistata alla prima visita.** È **il cuore
+  della pagina** (leggi la scheda `bot/lore/Alcaz Prison.md`): un'istanza **nuova**, mai vista prima
+  dalla gilda. Raccontala **come il master di una sessione di gioco di ruolo**, spiegando bene la storia
+  a chi non la conosce: l'isola dimenticata, i Kor'kron scomparsi, Sergeant Ulka che arruola i gildani
+  sulla spiaggia, la prigione dove banditi Defias, naga e draghi neri si combattono tra loro, e in fondo
+  il segreto: il re di Stormwind, Varian Wrynn, era prigioniero qui, ed è morto. I gildani erano
+  quattro: **Sciatalgia**, **Lestat**, **Orcomanno** e **Nyarlathotep**, con un quinto compagno di
+  ventura che non è della gilda (non serve nominarlo). Dentro dalle 21:52 alle 22:41. La discesa:
+  - **Tidemistress Ca'zass**, la strega del mare dei naga: abbattuta al primo tentativo (21:55).
+  - **Overseer Wrex**, il sorvegliante capo: **due wipe** (22:01, tutto il gruppo a terra; 22:04, di
+    nuovo), poi alle 22:12 **la rivincita**, al terzo assalto. Raccontali come dicono le istruzioni sui
+    wipe: sconfitta epica, poi il riscatto. Non inventare il perché delle due cadute.
+  - **Katerina the Cleaner**, l'assassina (22:22), e dietro di lei Commander Folkar, liberato.
+  - **Blazeroar**, **il boss finale** (22:28, al primo tentativo): la prigioniera Zarla Ober che getta
+    la maschera e si rivela un drago nero. Qui il colpo di scena e lo scontro per esteso.
+  - **The Questioner**, il torturatore (22:34), per la chiave dell'uomo dalle catene di ferro.
+  Poi l'epilogo: dopo mezzanotte Sciatalgia porta la notizia a **Thrall**, a Orgrimmar (le parole del
+  capoguerra sono nella scheda). Colpi, critici e colpi di grazia solo dalle righe Scontro.
+- **Maraudon, con la scorciatoia dello Scettro di Celebras.** Subito dopo, la stessa sera, i quattro
+  gildani (sempre con un quinto compagno non della gilda) sono scesi a **Maraudon** (leggi la scheda
+  `bot/lore/Maraudon.md`) passando dal **portale dello Scettro di Celebras**, dritti nel cuore delle
+  caverne. Anche questa raccontala **come un master di gioco di ruolo**, in un pezzo a sé dopo Alcaz:
+  prima la leggenda (Zaetar, Princess Theradras, i centauri figli ingrati), poi la discesa. Dentro
+  dalle 23:00 alle 23:33, **quattro boss, tutti al primo tentativo**: Landslide (23:14), **Princess
+  Theradras**, il boss finale (23:21), Rotgrip (23:24) e Tinkerer Gizlock (23:32). Con Theradras
+  abbattuta lo spirito di Zaetar è libero.
+- **Il fatto buffo della serata: Nyarlathotep chiuso dentro Maraudon.** Chiudi il pezzo di Maraudon con
+  questo, in tono **scherzoso e affettuoso**, da presa in giro tra amici. Finita l'istanza, per non
+  rifare tutta la strada a piedi i gildani hanno usato un vecchio trucchetto: **lasciare il gruppo**
+  mentre si è dentro, così il gioco ti butta fuori e ti ritrovi in un lampo al cimitero lì fuori. Uno
+  dopo l'altro sono spariti tutti. Peccato che il trucco funzioni solo finché c'è un gruppo da lasciare:
+  **Nyarlathotep, rimasto per ultimo**, si è ritrovato **solo soletto in fondo a Maraudon**, senza più
+  nessun gruppo da abbandonare e senza poter usare il teletrasporto, mentre gli altri erano già fuori
+  all'aria aperta. Raccontalo come una scenetta comica (lo stregone che ha appena abbattuto una
+  principessa elementale e resta chiuso dentro come chi dimentica le chiavi di casa), senza inventare
+  come ne è uscito né battute messe in bocca ai giocatori.
