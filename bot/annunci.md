@@ -82,8 +82,14 @@ Ogni annuncio vale **solo** per la pagina della giornata indicata (la data `AAAA
   ventura che non è della gilda (non serve nominarlo). Dentro dalle 21:52 alle 22:41. La discesa:
   - **Tidemistress Ca'zass**, la strega del mare dei naga: abbattuta al primo tentativo (21:55).
   - **Overseer Wrex**, il sorvegliante capo: **due wipe** (22:01, tutto il gruppo a terra; 22:04, di
-    nuovo), poi alle 22:12 **la rivincita**, al terzo assalto. Raccontali come dicono le istruzioni sui
-    wipe: sconfitta epica, poi il riscatto. Non inventare il perché delle due cadute.
+    nuovo), poi alle 22:12 **la rivincita**, al terzo assalto. Qui, per volere dell'autore del diario,
+    i due wipe vanno raccontati con una **presa in giro bonaria** dei due colpevoli (eccezione alla
+    regola del tono sui wipe, solo per questi due): **uno è colpa di GattaMorta**, la fiera di
+    **Orcomanno**, che ha combinato il guaio (prendi in giro lei e il suo padrone che non l'ha tenuta a
+    bada); **l'altro è colpa di Nyarlathotep**, che ha **sbagliato il pull** e ha tirato addosso al
+    gruppo più nemici del dovuto. Non sappiamo quale dei due wipe sia dell'una e quale dell'altro: non
+    dirlo, e non inventare che cosa abbia fatto di preciso GattaMorta. Scherzo affettuoso, da amici
+    che si sfottono a fine serata, mai cattivo; poi la rivincita su Wrex resta epica.
   - **Katerina the Cleaner**, l'assassina (22:22), e dietro di lei Commander Folkar, liberato.
   - **Blazeroar**, **il boss finale** (22:28, al primo tentativo): la prigioniera Zarla Ober che getta
     la maschera e si rivela un drago nero. Qui il colpo di scena e lo scontro per esteso.
@@ -105,6 +111,9 @@ Ogni annuncio vale **solo** per la pagina della giornata indicata (la data `AAAA
   dopo l'altro sono spariti tutti. Peccato che il trucco funzioni solo finché c'è un gruppo da lasciare:
   **Nyarlathotep, rimasto per ultimo**, si è ritrovato **solo soletto in fondo a Maraudon**, senza più
   nessun gruppo da abbandonare e senza poter usare il teletrasporto, mentre gli altri erano già fuori
-  all'aria aperta. Raccontalo come una scenetta comica (lo stregone che ha appena abbattuto una
-  principessa elementale e resta chiuso dentro come chi dimentica le chiavi di casa), senza inventare
-  come ne è uscito né battute messe in bocca ai giocatori.
+  all'aria aperta. E per uscire ha scelto la via più sbrigativa: **si è fatto uccidere apposta**, per
+  tornare al cimitero da spirito. Raccontalo come una scenetta comica (lo stregone che ha appena
+  abbattuto una principessa elementale, resta chiuso dentro come chi dimentica le chiavi di casa e,
+  pur di uscire, va a farsi ammazzare dalla prima bestia che passa), senza dire chi o che cosa lo ha
+  ucciso e senza battute messe in bocca ai giocatori. Dopo il pull sbagliato ad Alcaz, è la sua
+  serata: prendilo in giro bonariamente, con affetto.
