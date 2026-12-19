@@ -84,11 +84,11 @@ Ogni annuncio vale **solo** per la pagina della giornata indicata (la data `AAAA
   - **Overseer Wrex**, il sorvegliante capo: **due wipe** (22:01, tutto il gruppo a terra; 22:04, di
     nuovo), poi alle 22:12 **la rivincita**, al terzo assalto. Qui, per volere dell'autore del diario,
     i due wipe vanno raccontati con una **presa in giro bonaria** dei due colpevoli (eccezione alla
-    regola del tono sui wipe, solo per questi due): **uno è colpa di GattaMorta**, la fiera di
-    **Orcomanno**, che ha combinato il guaio (prendi in giro lei e il suo padrone che non l'ha tenuta a
-    bada); **l'altro è colpa di Nyarlathotep**, che ha **sbagliato il pull** e ha tirato addosso al
-    gruppo più nemici del dovuto. Non sappiamo quale dei due wipe sia dell'una e quale dell'altro: non
-    dirlo, e non inventare che cosa abbia fatto di preciso GattaMorta. Scherzo affettuoso, da amici
+    regola del tono sui wipe, solo per questi due): **il primo (22:01) è colpa di Nyarlathotep**, che
+    ha **sbagliato il pull** e ha tirato addosso al gruppo più nemici del dovuto; **il secondo (22:04)
+    è colpa di GattaMorta**, la fiera di **Orcomanno**, che ha combinato il guaio (prendi in giro lei e
+    il suo padrone che non l'ha tenuta a bada). Non inventare che cosa abbia fatto di preciso
+    GattaMorta. Scherzo affettuoso, da amici
     che si sfottono a fine serata, mai cattivo; poi la rivincita su Wrex resta epica.
   - **Katerina the Cleaner**, l'assassina (22:22), e dietro di lei Commander Folkar, liberato.
   - **Blazeroar**, **il boss finale** (22:28, al primo tentativo): la prigioniera Zarla Ober che getta
