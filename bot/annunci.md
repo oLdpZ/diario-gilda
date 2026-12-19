@@ -86,9 +86,10 @@ Ogni annuncio vale **solo** per la pagina della giornata indicata (la data `AAAA
     i due wipe vanno raccontati con una **presa in giro bonaria** dei due colpevoli (eccezione alla
     regola del tono sui wipe, solo per questi due): **il primo (22:01) è colpa di Nyarlathotep**, che
     ha **sbagliato il pull** e ha tirato addosso al gruppo più nemici del dovuto; **il secondo (22:04)
-    è colpa di GattaMorta**, la fiera di **Orcomanno**, che ha combinato il guaio (prendi in giro lei e
-    il suo padrone che non l'ha tenuta a bada). Non inventare che cosa abbia fatto di preciso
-    GattaMorta. Scherzo affettuoso, da amici
+    è colpa di GattaMorta**, la fiera di **Orcomanno**: **spaesata dagli spazi chiusi della
+    prigione**, è andata a tirarsi dietro (ad «aggrare») **un intero gruppo di nemici**, che sono
+    piombati addosso ai gildani (prendi in giro lei, bestia abituata ai cieli aperti e smarrita tra
+    celle e corridoi, e il suo padrone che non l'ha tenuta a bada). Scherzo affettuoso, da amici
     che si sfottono a fine serata, mai cattivo; poi la rivincita su Wrex resta epica.
   - **Katerina the Cleaner**, l'assassina (22:22), e dietro di lei Commander Folkar, liberato.
   - **Blazeroar**, **il boss finale** (22:28, al primo tentativo): la prigioniera Zarla Ober che getta
